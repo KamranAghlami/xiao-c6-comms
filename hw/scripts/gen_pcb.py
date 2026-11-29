@@ -107,7 +107,7 @@ def outline(board, w, h, r):
     arc((x0 + r, y1 - r), 90); arc((x0 + r, y0 + r), 180)
 
 
-def zone(board, net, layer, w, h, inset=0.3, name=None, prio=0):
+def zone(board, net, layer, w, h, inset=0.3, name=None, prio=0, conn=None):
     z = pcbnew.ZONE(board)
     z.SetLayer(layer)
     z.SetNet(net)
@@ -118,7 +118,7 @@ def zone(board, net, layer, w, h, inset=0.3, name=None, prio=0):
     ol.NewOutline()
     for p in pts:
         ol.Append(mm(*p))
-    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+    z.SetPadConnection(conn if conn is not None else pcbnew.ZONE_CONNECTION_THERMAL)
     z.SetMinThickness(pcbnew.FromMM(0.15))
     z.SetThermalReliefGap(pcbnew.FromMM(0.2))
     z.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.25))
@@ -127,6 +127,88 @@ def zone(board, net, layer, w, h, inset=0.3, name=None, prio=0):
         z.SetZoneName(name)
     board.Add(z)
     return z
+
+
+VIA_D, VIA_DRILL = 0.5, 0.25
+
+
+def _rect_dist(px, py, box):
+    dx = max(box.GetLeft() - px, 0, px - box.GetRight())
+    dy = max(box.GetTop() - py, 0, py - box.GetBottom())
+    return pcbnew.ToMM(int(math.hypot(dx, dy)))
+
+
+def fanout(board, netname="GND", w=0.25, clear=0.18, edge=0.45):
+    """Short stub + via from every SMD pad on `netname` down to the plane."""
+    net = board.FindNet(netname)
+    pads = list(board.GetPads())
+    bb = board.GetBoardEdgesBoundingBox()
+    vias = []
+    holes = [(pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y), pcbnew.ToMM(p.GetDrillSize().x) / 2)
+             for p in pads if p.GetDrillSize().x > 0]
+    placed = 0
+    for pad in pads:
+        if pad.GetNetname() != netname or pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+            continue
+        if pad.GetParentFootprint().GetReference().startswith("TP"):
+            continue
+        fp = pad.GetParentFootprint()
+        lyr = pcbnew.B_Cu if pad.IsOnLayer(pcbnew.B_Cu) else pcbnew.F_Cu
+        cx, cy = pcbnew.ToMM(fp.GetPosition().x), pcbnew.ToMM(fp.GetPosition().y)
+        px, py = pcbnew.ToMM(pad.GetPosition().x), pcbnew.ToMM(pad.GetPosition().y)
+        base = math.atan2(py - cy, px - cx) if (px, py) != (cx, cy) else 0.0
+        pad_r = max(pcbnew.ToMM(pad.GetBoundingBox().GetWidth()), pcbnew.ToMM(pad.GetBoundingBox().GetHeight())) / 2
+        best = None
+        for dist in (0.55, 0.7, 0.85, 1.0, 1.2, 1.4):
+            for dang in (0, 30, -30, 60, -60, 90, -90, 135, -135, 180):
+                a = base + math.radians(dang)
+                vx, vy = px + math.cos(a) * (pad_r * 0.5 + dist), py + math.sin(a) * (pad_r * 0.5 + dist)
+                ok = True
+                # board edge
+                if not (pcbnew.ToMM(bb.GetLeft()) + edge + VIA_D / 2 < vx < pcbnew.ToMM(bb.GetRight()) - edge - VIA_D / 2
+                        and pcbnew.ToMM(bb.GetTop()) + edge + VIA_D / 2 < vy < pcbnew.ToMM(bb.GetBottom()) - edge - VIA_D / 2):
+                    continue
+                for q in pads:
+                    if q.GetNetname() == netname:
+                        continue
+                    qb = q.GetBoundingBox()
+                    if _rect_dist(pcbnew.FromMM(vx), pcbnew.FromMM(vy), qb) < VIA_D / 2 + clear:
+                        ok = False; break
+                    # stub midpoint / quarter points on the pad's layer
+                    if q.IsOnLayer(lyr):
+                        for f in (0.33, 0.66, 1.0):
+                            sx, sy = px + (vx - px) * f, py + (vy - py) * f
+                            if _rect_dist(pcbnew.FromMM(sx), pcbnew.FromMM(sy), qb) < w / 2 + clear:
+                                ok = False; break
+                        if not ok:
+                            break
+                if ok:
+                    for hx, hy, hr in holes:
+                        if math.hypot(vx - hx, vy - hy) < hr + VIA_DRILL / 2 + 0.3:
+                            ok = False; break
+                if ok:
+                    for ux, uy in vias:
+                        if math.hypot(vx - ux, vy - uy) < VIA_D + 0.2:
+                            ok = False; break
+                if ok:
+                    best = (vx, vy); break
+            if best:
+                break
+        if not best:
+            print(f"  fanout: no room for {fp.GetReference()}.{pad.GetNumber()}")
+            continue
+        vx, vy = best
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(pcbnew.VECTOR2I_MM(vx, vy)); v.SetWidth(pcbnew.FromMM(VIA_D))
+        v.SetDrill(pcbnew.FromMM(VIA_DRILL)); v.SetNet(net); v.SetLocked(True)
+        board.Add(v)
+        tr = pcbnew.PCB_TRACK(board)
+        tr.SetStart(pad.GetPosition()); tr.SetEnd(pcbnew.VECTOR2I_MM(vx, vy))
+        tr.SetWidth(pcbnew.FromMM(w)); tr.SetLayer(lyr); tr.SetNet(net); tr.SetLocked(True)
+        board.Add(tr)
+        vias.append((vx, vy)); holes.append((vx, vy, VIA_DRILL / 2))
+        placed += 1
+    print(f"  fanout {netname}: {placed} vias")
 
 
 def fp_libdir(lib):
@@ -213,6 +295,7 @@ def build(name):
     gnd = nets["GND"]
     if b["layers"] == 4:
         zone(board, gnd, pcbnew.In1_Cu, b["w"], b["h"], name="GND_In1")
+        fanout(board, "GND")
 
     board.BuildConnectivity()
     pcbnew.SaveBoard(path, board)
@@ -229,7 +312,8 @@ def add_pours(path, layers):
     lyr = [pcbnew.F_Cu, pcbnew.B_Cu] + ([pcbnew.In1_Cu, pcbnew.In2_Cu] if layers == 4 else [])
     for L in lyr:
         if L not in have:
-            zone(board, gnd, L, b["w"], b["h"], name=f"GND_{board.GetLayerName(L)}")
+            zone(board, gnd, L, b["w"], b["h"], name=f"GND_{board.GetLayerName(L)}",
+                 conn=pcbnew.ZONE_CONNECTION_FULL)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(path, board)
 

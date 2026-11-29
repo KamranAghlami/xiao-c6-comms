@@ -1,15 +1,13 @@
 # Design notes — XIAO ESP32C6 comms carrier
 
-Two boards:
-
-| Board | Size | Layers | Purpose |
-|---|---|---|---|
-| **carrier** | 17.8 × 21.0 mm (XIAO footprint) | 4 (F / In1 GND / In2 / B) | XIAO socket, amp, accel, battery, button, test pads |
-| **mic** | 11 × 10 mm | 2 | ICS-43434 I2S MEMS mic at the end of a 5-wire cable |
+One board, **17.8 × 21.0 mm** (the XIAO's own footprint), **4 layers**
+(F.Cu signal / In1 GND plane / In2 signal / B.Cu signal, GND pours on all layers):
+XIAO socket, I2S amp, accelerometer, I2S MEMS mic, battery connector + divider, button,
+test pads.
 
 The XIAO plugs into the carrier's top via 2× 1×7 2.54 mm female headers (or is soldered
 directly on male pins). Parts on the carrier's top sit *under* the module (all < 1 mm tall);
-connectors, button and test pads are on the bottom.
+the battery connector, button and test pads are on the bottom.
 
 ## Spec → implementation
 
@@ -30,14 +28,14 @@ connectors, button and test pads are on the bottom.
 | Tactile button | `SW1` PTS810 (bottom), 3V3 → D2 (LP GPIO, active high → ext1 wake with INT1) |
 | Button pull-down | `R5` 100 kΩ |
 | Debounce cap | `C6` 100 nF BTN→GND (optional, DNP if unwanted) |
-| I2S series R on BCLK/WS | `R8`, `R9` 33 Ω at the XIAO pins (source end), feeding both amp and mic cable |
+| I2S series R on BCLK/WS | `R8`, `R9` 33 Ω at the XIAO pins (source end), feeding both amp and mic |
 | Status LED | **Not fitted** — all 11 GPIOs are used; the XIAO's own user LED (GPIO15) is used instead |
 | Test pads | `TP1–TP9` (bottom, Ø1 mm): BCLK, WS, DOUT, DIN, SDA, SCL, ACC_INT, BTN, GND |
-| I2S MEMS mic | mic board `U1` **ICS-43434** (bottom port) |
-| Mic decoupling | mic `C1` 100 nF |
-| L/R tie | mic `R1` 0 Ω L/R → GND (left slot) |
-| Acoustic port hole | 0.5 mm NPTH under the mic port (part of the footprint) |
-| (extra) | mic `R2` 100 kΩ SD bleed (datasheet recommendation); wire pads `J2` speaker, `J3`/mic `J1` cable |
+| I2S MEMS mic | `U4` **ICS-43434** (bottom port) on the top side at the far (antenna) end, under the XIAO |
+| Mic decoupling | `C7` 100 nF |
+| L/R tie | `R10` 0 Ω link L/R → GND (left slot) |
+| Acoustic port hole | 0.5 mm NPTH under the mic port (part of the footprint); sound enters from the **bottom** face — keep it uncovered in the enclosure |
+| (extra) | `J2` speaker wire pads (2.0 mm pitch THT) |
 
 ## XIAO pin map
 
@@ -60,10 +58,6 @@ connectors, button and test pads are on the bottom.
 Only GPIO0–7 can wake the C6 from deep sleep, and the XIAO exposes just GPIO0–2 — hence
 VBAT_SENSE / ACC_INT / BTN on D0–D2. Both wake sources are active-high (ext1 "any high").
 
-## Cable pinout (carrier J3 ↔ mic J1, 2.0 mm pitch wire pads)
-
-`1 3V3 · 2 GND · 3 BCLK · 4 WS · 5 SD` — silkscreened on both boards.
-
 ## Mechanical / RF notes
 
 - Header rows at x = ±7.62 mm (15.24 mm apart), 2.54 mm pitch; USB-C end = −y.
@@ -76,8 +70,16 @@ VBAT_SENSE / ACC_INT / BTN on D0–D2. Both wake sources are active-high (ext1 "
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Repo, KiCad-in-Docker tooling, CI | done |
-| 1 | Schematics for both boards from `design.py`, ERC clean | done |
-| 2 | Placement (4-layer carrier, 2-layer mic), placement DRC + parity clean, 2D views | done |
-| 3 | Routing + GND pours, DRC clean with 0 unrouted | next |
-| 4 | Fab outputs (JLCPCB gerbers/drill/BOM/CPL), LCSC part numbers verified, tagged release | |
+| 1 | Schematic from `design.py`, ERC clean | done |
+| 2 | Placement on the 4-layer XIAO-sized board, placement DRC + parity clean, 2D views | done |
+| 3 | Routing (GND fan-out script + Freerouting), GND pours, DRC clean with 0 unrouted | done |
+| 4 | Fab outputs (JLCPCB gerbers/drill/BOM/CPL), LCSC part numbers verified, tagged release | next |
 | 5 | (optional) bring-up firmware built in CI: tone out, mic loopback, accel wake, VBAT read | |
+
+## Routing flow
+
+`tools/route.sh`: regenerate placed board → fan out every SMD GND pad to the In1 plane
+(stub + 0.5/0.25 mm via, locked) → Freerouting 2.5 (Docker, Java 25) on the remaining nets →
+import session → GND pours (solid connections on outer/In2 layers, thermal on In1) → fill.
+Freerouting necks traces down to ~0.11 mm at fine-pitch pads, so min track is 0.10 mm
+(JLCPCB 4-layer minimum is 0.09 mm). Default track 0.15 mm, power/speaker 0.4 mm.

@@ -140,16 +140,23 @@ CARRIER = [
     C("C6", "100n", "BTN", "GND", (4.4, -2.4, 0, "B"), ("input", 2, 0),
       desc="Optional HW debounce (DNP if not wanted)"),
 
-    # --- I2S to mic cable
+    # --- I2S clock damping (BCLK, WS)
     R("R8", "33", "BCLK_MCU", "I2S_BCLK", (5.3, 5.08, 0, "F"), ("mic", 0, 0),
-      desc="Series damping, at source"),
+      desc="Series damping at the source (spec)"),
     R("R9", "33", "WS_MCU", "I2S_WS", (5.3, 2.54, 0, "F"), ("mic", 1, 0),
-      desc="Series damping, at source"),
-    Part("J3", "Connector_Generic:Conn_01x05", "MIC",
-         "Connector_PinHeader_2.00mm:PinHeader_1x05_P2.00mm_Vertical",
-         {"1": "3V3", "2": "GND", "3": "I2S_BCLK", "4": "I2S_WS", "5": "I2S_DIN"},
-         (-4.0, 9.5, 90, "F"), ("mic", 2, 0), in_bom=False,
-         desc="Mic cable wire pads (to mic board J1)"),
+      desc="Series damping at the source (spec)"),
+    # --- microphone (on board, top side; bottom port -> sound enters through the PCB hole)
+    Part("U4", "Sensor_Audio:ICS-43434", "ICS-43434",
+         "Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm",
+         {"1": "I2S_WS", "2": "MIC_LR", "3": "GND", "4": "I2S_BCLK", "5": "3V3",
+          "6": "I2S_DIN"},
+         (3.5, 8.0, 0, "F"), ("mic", 2, 0),
+         desc="I2S MEMS mic, bottom port: 0.5 mm acoustic hole through the PCB, keep the "
+              "bottom side around it clear"),
+    C("C7", "100n", "3V3", "GND", (5.6, 7.6, 90, "F"), ("mic", 3, 0),
+      desc="Mic decoupling"),
+    R("R10", "0", "MIC_LR", "GND", (1.2, 7.4, 90, "F"), ("mic", 4, 0),
+      desc="Channel select link: L/R=GND -> left slot"),
 ]
 
 # Test pads (bottom side): 3 x 3 grid
@@ -168,35 +175,8 @@ CARRIER_BOARD = dict(
     silk=[  # (text, x, y, side, size)
         ("SPK+ SPK-", 3.6, -7.7, "B", 0.6),
         ("BAT", -3.0, -3.9, "B", 0.7),
-        ("3V3 GND CK WS SD", 0.0, 7.9, "B", 0.55),
+        ("MIC", 3.5, 7.2, "B", 0.6),
     ],
 )
 
-# ---------------------------------------------------------------- mic board
-MIC = [
-    Part("U1", "Sensor_Audio:ICS-43434", "ICS-43434",
-         "Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm",
-         {"1": "WS", "2": "LR", "3": "GND", "4": "SCK", "5": "3V3", "6": "SD"},
-         (0, -1.2, 0, "F"), ("mic", 0, 0),
-         desc="I2S MEMS mic, bottom port (0.5 mm acoustic hole in PCB under it)"),
-    C("C1", "100n", "3V3", "GND", (2.6, -2.4, 90, "F"), ("mic", 1, 0),
-      desc="Mic decoupling"),
-    R("R1", "0", "LR", "GND", (-2.6, -0.6, 90, "F"), ("mic", 2, 0),
-      desc="Channel select: L/R=GND -> left slot"),
-    R("R2", "100k", "SD", "GND", (-2.6, -3.0, 90, "F"), ("mic", 3, 0),
-      desc="SD bleed (datasheet recommendation)"),
-    Part("J1", "Connector_Generic:Conn_01x05", "CABLE",
-         "Connector_PinHeader_2.00mm:PinHeader_1x05_P2.00mm_Vertical",
-         {"1": "3V3", "2": "GND", "3": "SCK", "4": "WS", "5": "SD"},
-         (-4.0, 3.2, 90, "F"), ("mic", 4, 0), in_bom=False,
-         desc="Cable wire pads (to carrier J3)"),
-]
-
-MIC_BOARD = dict(
-    name="mic", title="I2S mic board (ICS-43434)", rev="A",
-    w=11.0, h=10.0, corner=1.0, layers=2, parts=MIC,
-    power_flags=["GND", "3V3"],
-    silk=[("3V3 GND CK WS SD", 0.0, 4.6, "F", 0.5)],
-)
-
-BOARDS = {"carrier": CARRIER_BOARD, "mic": MIC_BOARD}
+BOARDS = {"carrier": CARRIER_BOARD}

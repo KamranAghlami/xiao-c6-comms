@@ -4,4 +4,4 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tools/kicad.sh bash -c 'python3 hw/scripts/gen_lib.py && python3 hw/scripts/gen_sch.py "$@" &&
-  for b in ${@:-carrier mic}; do python3 hw/scripts/gen_pcb.py $b; done' _ "$@"
+  for b in ${@:-carrier}; do python3 hw/scripts/gen_pcb.py $b; done' _ "$@"

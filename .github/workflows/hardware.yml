@@ -32,8 +32,8 @@ jobs:
       options: --user root
     env:
       HOME: /root
-      # Placement phase: unrouted nets are tolerated. Set to "" once routed.
-      ALLOW_UNROUTED: "1"
+      # Board is routed: any unrouted connection fails the run.
+      ALLOW_UNROUTED: ""
       FAB: ${{ (startsWith(github.ref, 'refs/tags/v') || inputs.fab) && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4

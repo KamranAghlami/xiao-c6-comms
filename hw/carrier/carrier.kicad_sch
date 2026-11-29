@@ -1620,31 +1620,29 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x05"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
+		(symbol "Sensor_Audio:ICS-43434"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "J"
-				(at 0 7.62 0)
+			(property "Reference" "MK"
+				(at -7.62 6.35 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Value" "Conn_01x05"
-				(at 0 -7.62 0)
+			(property "Value" "ICS-43434"
+				(at 1.27 6.35 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1653,7 +1651,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" "https://www.invensense.com/wp-content/uploads/2016/02/DS-000069-ICS-43434-v1.2.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1662,7 +1660,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "TDK InvenSense MEMS Microphone, 24-bit I2S, 65 dBA SNR, LGA-6"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1671,7 +1669,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "connector"
+			(property "ki_keywords" "microphone MEMS 24bit I2S ICS-43434 TDK InvenSense"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1680,7 +1678,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(property "ki_fp_filters" "InvenSense*ICS*43434*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1689,10 +1687,10 @@
 					(hide yes)
 				)
 			)
-			(symbol "Conn_01x05_1_1"
+			(symbol "ICS-43434_1_1"
 				(rectangle
-					(start -1.27 6.35)
-					(end 1.27 -6.35)
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1701,83 +1699,34 @@
 						(type background)
 					)
 				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
+				(polyline
+					(pts
+						(xy -5.08 1.27)
+						(xy -5.08 -1.27)
+					)
 					(stroke
-						(width 0.1524)
+						(width 0.381)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
+				(circle
+					(center -3.81 0)
+					(radius 1.27)
 					(stroke
-						(width 0.1524)
+						(width 0.254)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 5.08 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_2"
+				(pin input line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "LR"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1792,10 +1741,28 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_3"
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1810,10 +1777,28 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_4"
+				(pin input line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "WS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "SCK"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1828,17 +1813,17 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_5"
+				(pin output line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "SD"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "5"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5236,7 +5221,7 @@
 	)
 	(text "Microphone"
 		(exclude_from_sim no)
-		(at 188.26 90.8 0)
+		(at 15.24 154.2 0)
 		(effects
 			(font
 				(size 2 2)
@@ -5248,7 +5233,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 187.96 114.3 0)
+		(at 15.24 177.8 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5256,7 +5241,7 @@
 		(dnp no)
 		(uuid "5d99f619-53fe-568f-af13-4f0029b42e58")
 		(property "Reference" "R8"
-			(at 190.5 113.03 0)
+			(at 17.78 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5265,7 +5250,7 @@
 			)
 		)
 		(property "Value" "33"
-			(at 190.5 115.57 0)
+			(at 17.78 179.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5274,7 +5259,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 187.96 114.3 0)
+			(at 15.24 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5283,7 +5268,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 187.96 114.3 0)
+			(at 15.24 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5291,8 +5276,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Series damping, at source"
-			(at 187.96 114.3 0)
+		(property "Description" "Series damping at the source (spec)"
+			(at 15.24 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5300,8 +5285,8 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" "Series damping, at source"
-			(at 187.96 114.3 0)
+		(property "Notes" "Series damping at the source (spec)"
+			(at 15.24 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5326,7 +5311,7 @@
 	)
 	(global_label "BCLK_MCU"
 		(shape passive)
-		(at 187.96 110.49 90)
+		(at 15.24 173.99 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5334,9 +5319,9 @@
 			)
 			(justify left)
 		)
-		(uuid "4a46ac76-8a33-5927-b562-1c18a3582ca2")
+		(uuid "baad4644-cf76-5abe-9a3b-33c5954ba354")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 110.49 0)
+			(at 15.24 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5347,7 +5332,7 @@
 	)
 	(global_label "I2S_BCLK"
 		(shape passive)
-		(at 187.96 118.11 270)
+		(at 15.24 181.61 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5355,9 +5340,9 @@
 			)
 			(justify right)
 		)
-		(uuid "6a005da0-9124-5b05-b859-cf93cda780f5")
+		(uuid "3544e0f1-a34b-51f0-a9f2-e7e3be8b0873")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 118.11 0)
+			(at 15.24 181.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5368,7 +5353,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 200.66 113.03 0)
+		(at 26.67 176.53 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5376,7 +5361,7 @@
 		(dnp no)
 		(uuid "a5509a56-fe09-5400-8d52-89d445a544d0")
 		(property "Reference" "R9"
-			(at 203.2 111.76 0)
+			(at 29.21 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5385,7 +5370,7 @@
 			)
 		)
 		(property "Value" "33"
-			(at 203.2 114.3 0)
+			(at 29.21 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5394,7 +5379,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 200.66 113.03 0)
+			(at 26.67 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5403,7 +5388,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 200.66 113.03 0)
+			(at 26.67 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5411,8 +5396,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Series damping, at source"
-			(at 200.66 113.03 0)
+		(property "Description" "Series damping at the source (spec)"
+			(at 26.67 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5420,8 +5405,8 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" "Series damping, at source"
-			(at 200.66 113.03 0)
+		(property "Notes" "Series damping at the source (spec)"
+			(at 26.67 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5446,7 +5431,7 @@
 	)
 	(global_label "WS_MCU"
 		(shape passive)
-		(at 200.66 109.22 90)
+		(at 26.67 172.72 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5454,9 +5439,9 @@
 			)
 			(justify left)
 		)
-		(uuid "1e96f17e-f04c-589f-94cc-afe9ed93ec6b")
+		(uuid "75ec647f-d409-5f95-a067-36fd5d23d844")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 200.66 109.22 0)
+			(at 26.67 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5467,7 +5452,7 @@
 	)
 	(global_label "I2S_WS"
 		(shape passive)
-		(at 200.66 116.84 270)
+		(at 26.67 180.34 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5475,9 +5460,9 @@
 			)
 			(justify right)
 		)
-		(uuid "da4e4475-ab71-5fe6-b8b8-b6d120e9b90f")
+		(uuid "b610a55c-8933-5dc6-a95f-2bfe4bb7429e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 200.66 116.84 0)
+			(at 26.67 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5487,32 +5472,32 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x05")
-		(at 229.87 102.87 0)
+		(lib_id "Sensor_Audio:ICS-43434")
+		(at 60.96 176.53 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d39c1bd8-9843-55b4-88c9-8ba439e3d3b1")
-		(property "Reference" "J3"
-			(at 229.87 95.25 0)
+		(uuid "b181bab7-4839-5f80-bfd4-5ffba7ca8916")
+		(property "Reference" "U4"
+			(at 60.96 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "MIC"
-			(at 229.87 110.49 0)
+		(property "Value" "ICS-43434"
+			(at 60.96 193.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.00mm:PinHeader_1x05_P2.00mm_Vertical"
-			(at 229.87 102.87 0)
+		(property "Footprint" "Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm"
+			(at 60.96 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5521,7 +5506,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 229.87 102.87 0)
+			(at 60.96 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5529,8 +5514,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Mic cable wire pads (to mic board J1)"
-			(at 229.87 102.87 0)
+		(property "Description" "I2S MEMS mic, bottom port: 0.5 mm acoustic hole through the PCB, keep the bottom side around it clear"
+			(at 60.96 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5538,42 +5523,45 @@
 				(hide yes)
 			)
 		)
-		(property "Notes" "Mic cable wire pads (to mic board J1)"
-			(at 229.87 102.87 0)
+		(property "Notes" "I2S MEMS mic, bottom port: 0.5 mm acoustic hole through the PCB, keep the bottom side around it clear"
+			(at 60.96 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(pin "1"
-			(uuid "731ddb49-26b7-5240-981b-094e51fd704a")
 		)
 		(pin "2"
-			(uuid "18692a84-ff04-5b17-83cc-f576431e0007")
-		)
-		(pin "3"
-			(uuid "18ce1ba4-c1fd-5f9c-9d33-d9d578c5b856")
-		)
-		(pin "4"
-			(uuid "c6ef6964-402d-5812-970e-11141182727b")
+			(uuid "f602d062-e33f-5f08-865e-3fcd7494e018")
 		)
 		(pin "5"
-			(uuid "b5dd108f-c98d-5d54-a754-e16c450261fe")
+			(uuid "c8078c8e-9636-53c3-ac72-f7eed8ab20e8")
+		)
+		(pin "3"
+			(uuid "d7e0ed5e-3a95-536d-98c7-4b35a80ad655")
+		)
+		(pin "1"
+			(uuid "a5eedbf2-729d-54a0-b3e1-d3ebc015afee")
+		)
+		(pin "4"
+			(uuid "0877b600-2b9e-5a2e-a801-27e2b32cf09d")
+		)
+		(pin "6"
+			(uuid "030e9106-7159-5465-817d-b2c218e88b08")
 		)
 		(instances
 			(project "carrier"
 				(path "/1824f868-6947-596c-a27d-21162c827b2b"
-					(reference "J3")
+					(reference "U4")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(global_label "3V3"
+	(global_label "MIC_LR"
 		(shape passive)
-		(at 224.79 97.79 180)
+		(at 50.8 173.99 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5581,9 +5569,30 @@
 			)
 			(justify right)
 		)
-		(uuid "3c852a9e-6349-524a-92c7-cd64e6004423")
+		(uuid "442db417-d0b6-51ad-9bef-5cfeb90e538c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 224.79 97.79 0)
+			(at 50.8 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "3V3"
+		(shape passive)
+		(at 60.96 168.91 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6512d612-5685-51aa-932c-4c816e540702")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 60.96 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5594,7 +5603,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 224.79 100.33 180)
+		(at 60.96 184.15 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5602,30 +5611,9 @@
 			)
 			(justify right)
 		)
-		(uuid "d620228f-9722-5654-8943-4aae70b8d143")
+		(uuid "eaa65714-2b67-5f71-a199-ba34a61b1f99")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 224.79 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "I2S_BCLK"
-		(shape passive)
-		(at 224.79 102.87 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a99dc082-bb07-5a46-9d98-304a4e36b13a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 224.79 102.87 0)
+			(at 60.96 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5636,17 +5624,38 @@
 	)
 	(global_label "I2S_WS"
 		(shape passive)
-		(at 224.79 105.41 180)
+		(at 71.12 173.99 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
-		(uuid "c62f6a85-dec6-5bcf-bd90-af7358b39091")
+		(uuid "465a10aa-ff00-581b-955a-a6f4a5c9b935")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 224.79 105.41 0)
+			(at 71.12 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "I2S_BCLK"
+		(shape passive)
+		(at 71.12 176.53 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4ab0a8fe-f960-54e0-8ad3-9e947ea605b2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 71.12 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5657,7 +5666,127 @@
 	)
 	(global_label "I2S_DIN"
 		(shape passive)
-		(at 224.79 107.95 180)
+		(at 71.12 179.07 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "95786436-0b1f-5a28-b603-2bbeae47086d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 71.12 179.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 90.17 172.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b0f03267-c308-5c27-9a8f-668f3dde0e99")
+		(property "Reference" "C7"
+			(at 92.71 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 92.71 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 90.17 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 90.17 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mic decoupling"
+			(at 90.17 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Mic decoupling"
+			(at 90.17 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "48d9e06e-cd85-54b0-bbed-8e23c3cc9af7")
+		)
+		(pin "2"
+			(uuid "7e27339f-01eb-5e5c-b075-bd1c4174e843")
+		)
+		(instances
+			(project "carrier"
+				(path "/1824f868-6947-596c-a27d-21162c827b2b"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "3V3"
+		(shape passive)
+		(at 90.17 168.91 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7426cc98-1758-5dad-adea-8f2ef1bb02b2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 90.17 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 90.17 176.53 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5665,9 +5794,129 @@
 			)
 			(justify right)
 		)
-		(uuid "6a13e5c1-0874-506d-9136-20e5781a8989")
+		(uuid "d44aec76-fd89-53d7-b79a-65c089a5a788")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 224.79 107.95 0)
+			(at 90.17 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 101.6 176.53 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "907eb56a-cd1a-5508-9e75-bb8d2cfb8521")
+		(property "Reference" "R10"
+			(at 104.14 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 104.14 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 101.6 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 101.6 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Channel select link: L/R=GND -> left slot"
+			(at 101.6 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Channel select link: L/R=GND -> left slot"
+			(at 101.6 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "51f3e0d0-e6ef-5265-ab3b-32ee03b92a28")
+		)
+		(pin "2"
+			(uuid "8b95b528-dca7-5d8a-8dc0-f0e632a772f0")
+		)
+		(instances
+			(project "carrier"
+				(path "/1824f868-6947-596c-a27d-21162c827b2b"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "MIC_LR"
+		(shape passive)
+		(at 101.6 172.72 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6d328b81-8ec6-5e75-9aa1-6062431587bf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 101.6 180.34 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e953c2ff-ead9-5ee8-935f-202be32cf1ed")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5678,7 +5927,7 @@
 	)
 	(text "Test pads"
 		(exclude_from_sim no)
-		(at 15.24 154.2 0)
+		(at 123.56 154.2 0)
 		(effects
 			(font
 				(size 2 2)
@@ -5690,7 +5939,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 15.24 173.99 0)
+		(at 123.19 173.99 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5698,7 +5947,7 @@
 		(dnp no)
 		(uuid "68bb10c2-18fc-5ab7-ba7d-0a08b45f3a8c")
 		(property "Reference" "TP1"
-			(at 15.24 171.45 0)
+			(at 123.19 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5706,7 +5955,7 @@
 			)
 		)
 		(property "Value" "I2S_BCLK"
-			(at 15.24 182.88 0)
+			(at 123.19 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5714,7 +5963,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 15.24 173.99 0)
+			(at 123.19 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5723,7 +5972,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 15.24 173.99 0)
+			(at 123.19 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5732,7 +5981,7 @@
 			)
 		)
 		(property "Description" "Bring-up probe pad"
-			(at 15.24 173.99 0)
+			(at 123.19 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5741,7 +5990,7 @@
 			)
 		)
 		(property "Notes" "Bring-up probe pad"
-			(at 15.24 173.99 0)
+			(at 123.19 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5763,7 +6012,7 @@
 	)
 	(global_label "I2S_BCLK"
 		(shape passive)
-		(at 15.24 173.99 270)
+		(at 123.19 173.99 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5771,9 +6020,9 @@
 			)
 			(justify right)
 		)
-		(uuid "55bd6654-3c64-5739-a274-ac148ab5799b")
+		(uuid "eb8fe8b4-f3b4-5e7d-8cb0-3ce1be6a08a5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 15.24 173.99 0)
+			(at 123.19 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5784,7 +6033,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 26.67 172.72 0)
+		(at 135.89 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5792,7 +6041,7 @@
 		(dnp no)
 		(uuid "3ed1d48f-f101-5d79-9382-3a89b135b9d1")
 		(property "Reference" "TP2"
-			(at 26.67 170.18 0)
+			(at 135.89 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5800,7 +6049,7 @@
 			)
 		)
 		(property "Value" "I2S_WS"
-			(at 26.67 181.61 0)
+			(at 135.89 181.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5808,7 +6057,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 26.67 172.72 0)
+			(at 135.89 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5817,7 +6066,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 26.67 172.72 0)
+			(at 135.89 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5826,7 +6075,7 @@
 			)
 		)
 		(property "Description" "Bring-up probe pad"
-			(at 26.67 172.72 0)
+			(at 135.89 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5835,7 +6084,7 @@
 			)
 		)
 		(property "Notes" "Bring-up probe pad"
-			(at 26.67 172.72 0)
+			(at 135.89 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5857,7 +6106,7 @@
 	)
 	(global_label "I2S_WS"
 		(shape passive)
-		(at 26.67 172.72 270)
+		(at 135.89 172.72 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5865,9 +6114,9 @@
 			)
 			(justify right)
 		)
-		(uuid "1577f65e-007d-5a09-9ba8-5980e4eb2576")
+		(uuid "5bf068ed-2716-5e03-9449-0e6ed3fb390f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 26.67 172.72 0)
+			(at 135.89 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5878,7 +6127,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 39.37 173.99 0)
+		(at 147.32 173.99 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5886,7 +6135,7 @@
 		(dnp no)
 		(uuid "effc0cf8-c315-5d06-86f2-3bdf4d0262b0")
 		(property "Reference" "TP3"
-			(at 39.37 171.45 0)
+			(at 147.32 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5894,7 +6143,7 @@
 			)
 		)
 		(property "Value" "I2S_DOUT"
-			(at 39.37 182.88 0)
+			(at 147.32 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5902,7 +6151,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 39.37 173.99 0)
+			(at 147.32 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5911,7 +6160,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 39.37 173.99 0)
+			(at 147.32 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5920,7 +6169,7 @@
 			)
 		)
 		(property "Description" "Bring-up probe pad"
-			(at 39.37 173.99 0)
+			(at 147.32 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5929,7 +6178,7 @@
 			)
 		)
 		(property "Notes" "Bring-up probe pad"
-			(at 39.37 173.99 0)
+			(at 147.32 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5951,7 +6200,7 @@
 	)
 	(global_label "I2S_DOUT"
 		(shape passive)
-		(at 39.37 173.99 270)
+		(at 147.32 173.99 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5959,9 +6208,9 @@
 			)
 			(justify right)
 		)
-		(uuid "72e0b08f-67b6-5591-a400-52f3fb81b37d")
+		(uuid "102069e3-2508-5b7f-9d49-0c501b54bef2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 39.37 173.99 0)
+			(at 147.32 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5972,7 +6221,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 50.8 172.72 0)
+		(at 160.02 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5980,7 +6229,7 @@
 		(dnp no)
 		(uuid "c8c0a967-39c7-5f36-85f8-7daac55d1bd6")
 		(property "Reference" "TP4"
-			(at 50.8 170.18 0)
+			(at 160.02 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5988,7 +6237,7 @@
 			)
 		)
 		(property "Value" "I2S_DIN"
-			(at 50.8 181.61 0)
+			(at 160.02 181.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5996,7 +6245,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 50.8 172.72 0)
+			(at 160.02 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6005,7 +6254,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 50.8 172.72 0)
+			(at 160.02 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6014,7 +6263,7 @@
 			)
 		)
 		(property "Description" "Bring-up probe pad"
-			(at 50.8 172.72 0)
+			(at 160.02 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6023,7 +6272,7 @@
 			)
 		)
 		(property "Notes" "Bring-up probe pad"
-			(at 50.8 172.72 0)
+			(at 160.02 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6045,7 +6294,7 @@
 	)
 	(global_label "I2S_DIN"
 		(shape passive)
-		(at 50.8 172.72 270)
+		(at 160.02 172.72 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6053,9 +6302,9 @@
 			)
 			(justify right)
 		)
-		(uuid "aa319099-937a-5b8e-ad31-02347dd56db8")
+		(uuid "d5ac869a-0bf5-534f-80b0-3661c1ee7cd7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 50.8 172.72 0)
+			(at 160.02 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6066,7 +6315,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 63.5 168.91 0)
+		(at 171.45 168.91 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -6074,7 +6323,7 @@
 		(dnp no)
 		(uuid "db90b3df-59c9-592f-b775-e05cdbac76e4")
 		(property "Reference" "TP5"
-			(at 63.5 166.37 0)
+			(at 171.45 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6082,7 +6331,7 @@
 			)
 		)
 		(property "Value" "SDA"
-			(at 63.5 177.8 0)
+			(at 171.45 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6090,7 +6339,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 63.5 168.91 0)
+			(at 171.45 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6099,7 +6348,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 63.5 168.91 0)
+			(at 171.45 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6108,7 +6357,7 @@
 			)
 		)
 		(property "Description" "Bring-up probe pad"
-			(at 63.5 168.91 0)
+			(at 171.45 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6117,7 +6366,7 @@
 			)
 		)
 		(property "Notes" "Bring-up probe pad"
-			(at 63.5 168.91 0)
+			(at 171.45 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6139,7 +6388,7 @@
 	)
 	(global_label "SDA"
 		(shape passive)
-		(at 63.5 168.91 270)
+		(at 171.45 168.91 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6147,9 +6396,9 @@
 			)
 			(justify right)
 		)
-		(uuid "f92086ea-1603-5144-92a9-4865ef4006b1")
+		(uuid "ee15bab5-fb9f-5cfd-9f08-cbe3551eb0db")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.5 168.91 0)
+			(at 171.45 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6160,7 +6409,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 74.93 168.91 0)
+		(at 184.15 168.91 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -6168,7 +6417,7 @@
 		(dnp no)
 		(uuid "fa3e9efb-5db1-54b1-9195-e1fd8e42beb8")
 		(property "Reference" "TP6"
-			(at 74.93 166.37 0)
+			(at 184.15 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6176,7 +6425,7 @@
 			)
 		)
 		(property "Value" "SCL"
-			(at 74.93 177.8 0)
+			(at 184.15 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6184,7 +6433,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 74.93 168.91 0)
+			(at 184.15 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6193,7 +6442,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 74.93 168.91 0)
+			(at 184.15 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6202,7 +6451,7 @@
 			)
 		)
 		(property "Description" "Bring-up probe pad"
-			(at 74.93 168.91 0)
+			(at 184.15 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6211,7 +6460,7 @@
 			)
 		)
 		(property "Notes" "Bring-up probe pad"
-			(at 74.93 168.91 0)
+			(at 184.15 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6233,7 +6482,7 @@
 	)
 	(global_label "SCL"
 		(shape passive)
-		(at 74.93 168.91 270)
+		(at 184.15 168.91 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6241,9 +6490,9 @@
 			)
 			(justify right)
 		)
-		(uuid "ef1c3f36-556a-5c97-ab78-8377882ea483")
+		(uuid "008c9af6-2100-5513-81cb-f04be44b1836")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 74.93 168.91 0)
+			(at 184.15 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6254,7 +6503,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 87.63 172.72 0)
+		(at 195.58 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -6262,7 +6511,7 @@
 		(dnp no)
 		(uuid "2274f7ad-dae6-53df-a8b4-e5e5cdf983a0")
 		(property "Reference" "TP7"
-			(at 87.63 170.18 0)
+			(at 195.58 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6270,7 +6519,7 @@
 			)
 		)
 		(property "Value" "ACC_INT"
-			(at 87.63 181.61 0)
+			(at 195.58 181.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6278,7 +6527,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 87.63 172.72 0)
+			(at 195.58 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6287,7 +6536,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 87.63 172.72 0)
+			(at 195.58 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6296,7 +6545,7 @@
 			)
 		)
 		(property "Description" "Bring-up probe pad"
-			(at 87.63 172.72 0)
+			(at 195.58 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6305,7 +6554,7 @@
 			)
 		)
 		(property "Notes" "Bring-up probe pad"
-			(at 87.63 172.72 0)
+			(at 195.58 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6327,7 +6576,7 @@
 	)
 	(global_label "ACC_INT"
 		(shape passive)
-		(at 87.63 172.72 270)
+		(at 195.58 172.72 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6335,9 +6584,9 @@
 			)
 			(justify right)
 		)
-		(uuid "c8c5ad29-7cbb-5cdf-a24d-b8eed7336eae")
+		(uuid "44526fa2-7610-50b0-a0d0-26f54918e244")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 87.63 172.72 0)
+			(at 195.58 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6348,7 +6597,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 99.06 168.91 0)
+		(at 207.01 168.91 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -6356,7 +6605,7 @@
 		(dnp no)
 		(uuid "59f95428-b14d-5218-8c5b-1de8e157c9c9")
 		(property "Reference" "TP8"
-			(at 99.06 166.37 0)
+			(at 207.01 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6364,7 +6613,7 @@
 			)
 		)
 		(property "Value" "BTN"
-			(at 99.06 177.8 0)
+			(at 207.01 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6372,7 +6621,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 99.06 168.91 0)
+			(at 207.01 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6381,7 +6630,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 99.06 168.91 0)
+			(at 207.01 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6390,7 +6639,7 @@
 			)
 		)
 		(property "Description" "Bring-up probe pad"
-			(at 99.06 168.91 0)
+			(at 207.01 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6399,7 +6648,7 @@
 			)
 		)
 		(property "Notes" "Bring-up probe pad"
-			(at 99.06 168.91 0)
+			(at 207.01 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6421,7 +6670,7 @@
 	)
 	(global_label "BTN"
 		(shape passive)
-		(at 99.06 168.91 270)
+		(at 207.01 168.91 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6429,9 +6678,9 @@
 			)
 			(justify right)
 		)
-		(uuid "2ec6cb3d-0a8f-5b6b-adb9-6d769ff693b1")
+		(uuid "b4e76567-cf01-5dec-bd3a-5c9502470f19")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 99.06 168.91 0)
+			(at 207.01 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6442,7 +6691,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 111.76 168.91 0)
+		(at 219.71 168.91 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -6450,7 +6699,7 @@
 		(dnp no)
 		(uuid "904d7020-513e-55c0-aacf-54ba95c8572b")
 		(property "Reference" "TP9"
-			(at 111.76 166.37 0)
+			(at 219.71 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6458,7 +6707,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 111.76 177.8 0)
+			(at 219.71 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6466,7 +6715,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 111.76 168.91 0)
+			(at 219.71 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6475,7 +6724,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 111.76 168.91 0)
+			(at 219.71 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6484,7 +6733,7 @@
 			)
 		)
 		(property "Description" "Bring-up probe pad"
-			(at 111.76 168.91 0)
+			(at 219.71 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6493,7 +6742,7 @@
 			)
 		)
 		(property "Notes" "Bring-up probe pad"
-			(at 111.76 168.91 0)
+			(at 219.71 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6515,7 +6764,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 111.76 168.91 270)
+		(at 219.71 168.91 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6523,9 +6772,9 @@
 			)
 			(justify right)
 		)
-		(uuid "af9c054b-a484-5ee4-a20f-0c7cfda39662")
+		(uuid "5c7e07e8-d5b1-53c5-8516-9673c89a4d63")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 111.76 168.91 0)
+			(at 219.71 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6536,7 +6785,7 @@
 	)
 	(text "Power flags"
 		(exclude_from_sim no)
-		(at 133.24 154.2 0)
+		(at 241.56 154.2 0)
 		(effects
 			(font
 				(size 2 2)
@@ -6548,7 +6797,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 138.43 166.37 0)
+		(at 246.38 166.37 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6556,7 +6805,7 @@
 		(dnp no)
 		(uuid "3832a8e4-c153-5789-be4c-08d73b86f9c4")
 		(property "Reference" "#FLG01"
-			(at 138.43 163.83 0)
+			(at 246.38 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6565,7 +6814,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 138.43 175.26 0)
+			(at 246.38 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6574,7 +6823,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 138.43 166.37 0)
+			(at 246.38 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6583,7 +6832,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 138.43 166.37 0)
+			(at 246.38 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6592,7 +6841,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 138.43 166.37 0)
+			(at 246.38 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6614,7 +6863,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 138.43 166.37 90)
+		(at 246.38 166.37 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6622,9 +6871,9 @@
 			)
 			(justify left)
 		)
-		(uuid "7d6f6510-fa3c-506d-a38d-f9c70d2f819c")
+		(uuid "d35d0332-3e61-5763-9bbf-0020f07037e6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 138.43 166.37 0)
+			(at 246.38 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6635,7 +6884,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 160.02 166.37 0)
+		(at 267.97 166.37 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6643,7 +6892,7 @@
 		(dnp no)
 		(uuid "4fcb1af5-736f-5e0d-8c4c-c1b9a4624260")
 		(property "Reference" "#FLG02"
-			(at 160.02 163.83 0)
+			(at 267.97 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6652,7 +6901,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 160.02 175.26 0)
+			(at 267.97 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6661,7 +6910,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 166.37 0)
+			(at 267.97 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6670,7 +6919,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 160.02 166.37 0)
+			(at 267.97 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6679,7 +6928,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 160.02 166.37 0)
+			(at 267.97 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6701,7 +6950,7 @@
 	)
 	(global_label "VBAT"
 		(shape passive)
-		(at 160.02 166.37 90)
+		(at 267.97 166.37 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6709,9 +6958,9 @@
 			)
 			(justify left)
 		)
-		(uuid "9272943a-1c65-57e1-8349-be11f17c9a43")
+		(uuid "935a5d42-04a1-5852-a43f-59b6d847ef53")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 160.02 166.37 0)
+			(at 267.97 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6722,7 +6971,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 181.61 166.37 0)
+		(at 290.83 166.37 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6730,7 +6979,7 @@
 		(dnp no)
 		(uuid "3e6e54f8-7cfa-5269-9263-078295003ed2")
 		(property "Reference" "#FLG03"
-			(at 181.61 163.83 0)
+			(at 290.83 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6739,7 +6988,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 181.61 175.26 0)
+			(at 290.83 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6748,7 +6997,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 181.61 166.37 0)
+			(at 290.83 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6757,7 +7006,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 181.61 166.37 0)
+			(at 290.83 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6766,7 +7015,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 181.61 166.37 0)
+			(at 290.83 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6788,7 +7037,7 @@
 	)
 	(global_label "3V3"
 		(shape passive)
-		(at 181.61 166.37 90)
+		(at 290.83 166.37 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6796,9 +7045,9 @@
 			)
 			(justify left)
 		)
-		(uuid "313c9341-b555-58b4-ace2-0ed75d7b5afe")
+		(uuid "883b3a51-c931-563d-aee0-c986bdd1cc20")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 181.61 166.37 0)
+			(at 290.83 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)

@@ -1,4 +1,0 @@
-(sym_lib_table
-	(version 7)
-	(lib (name "xiao-c6-comms")(type "KiCad")(uri "${KIPRJMOD}/../lib/xiao-c6-comms.kicad_sym")(options "")(descr "project lib"))
-)

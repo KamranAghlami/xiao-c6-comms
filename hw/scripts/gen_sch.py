@@ -250,12 +250,11 @@ def build(board):
 
 NETCLASSES = {
     "carrier": [("Power", 0.4, ["GND", "VBAT", "3V3"]), ("Speaker", 0.4, ["SPK_*"])],
-    "mic": [("Power", 0.3, ["GND", "3V3"])],
 }
 
 
 def project_json(name):
-    classes = [dict(name="Default", clearance=0.15, track_width=0.15, via_diameter=0.6, via_drill=0.3,
+    classes = [dict(name="Default", clearance=0.15, track_width=0.15, via_diameter=0.5, via_drill=0.25,
                     microvia_diameter=0.3, microvia_drill=0.1, diff_pair_gap=0.25, diff_pair_via_gap=0.25,
                     diff_pair_width=0.2, bus_width=12, wire_width=6, line_style=0,
                     pcb_color="rgba(0, 0, 0, 0.000)", schematic_color="rgba(0, 0, 0, 0.000)",
@@ -270,7 +269,7 @@ def project_json(name):
             "defaults": {"board_outline_line_width": 0.05, "copper_line_width": 0.2,
                          "silk_line_width": 0.12, "silk_text_size_h": 0.8, "silk_text_size_v": 0.8,
                          "silk_text_thickness": 0.12},
-            "rules": {"min_clearance": 0.127, "min_track_width": 0.127, "min_via_diameter": 0.45,
+            "rules": {"min_clearance": 0.127, "min_track_width": 0.1, "min_via_diameter": 0.45,
                       "min_through_hole_diameter": 0.2, "min_via_annular_width": 0.1,
                       "min_hole_to_hole": 0.25, "min_copper_edge_clearance": 0.25,
                       "min_hole_clearance": 0.2, "min_silk_clearance": 0.0,
@@ -281,7 +280,7 @@ def project_json(name):
                                 "lib_footprint_mismatch": "ignore", "text_height": "ignore",
                                 "text_thickness": "ignore", "courtyards_overlap": "error"},
             "track_widths": [0.0, 0.15, 0.25, 0.4, 0.6],
-            "via_dimensions": [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.6, "drill": 0.3}],
+            "via_dimensions": [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.5, "drill": 0.25}],
         }},
         "erc": {"rule_severities": {"lib_symbol_issues": "ignore", "lib_symbol_mismatch": "ignore",
                                     "footprint_link_issues": "ignore"}},

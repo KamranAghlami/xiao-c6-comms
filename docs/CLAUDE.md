@@ -1,10 +1,13 @@
 # xiao-c6-comms — working notes for Claude
 
-Hardware repo: XIAO ESP32C6 comms carrier + cable-end mic board (KiCad 9).
+Hardware repo: a single XIAO ESP32C6-sized comms PCB (KiCad 9) — the mic is ON this board
+(an earlier separate mic board was a misunderstanding and was removed).
 
 - **Source of truth**: `hw/scripts/design.py` (parts, nets, placement). Generators:
   `gen_lib.py` (project lib), `gen_sch.py` (label-style schematic + .kicad_pro),
   `gen_pcb.py` (placed PCB; also `--dsn`, `--ses`, `--pours`).
+- `tools/route.sh` = place + GND fan-out + Freerouting (Docker, Java 25) + pours; `REUSE_SES=1`
+  re-imports the last session if placement didn't change.
 - `tools/regen.sh` regenerates lib/sch/**placed** PCB — it overwrites routing. Once the
   board is routed, edit the KiCad files directly (or re-route after regen).
 - Run KiCad only via `tools/kicad.sh` (Docker `kicad/kicad:9.0.9`, memory-capped; host is a

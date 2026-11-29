@@ -10,7 +10,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 HW="$(dirname "$HERE")"
 OUT="$(realpath -m "${1:-build}")"
 mkdir -p "$OUT"
-BOARDS="${BOARDS:-carrier mic}"
+BOARDS="${BOARDS:-carrier}"
 status=0
 
 for b in $BOARDS; do
