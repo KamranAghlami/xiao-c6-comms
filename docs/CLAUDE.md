@@ -4,7 +4,9 @@ Hardware repo: a single XIAO ESP32C6-sized comms PCB (KiCad 9) — the mic is ON
 (an earlier separate mic board was a misunderstanding and was removed).
 
 - **Source of truth**: `hw/scripts/design.py` (parts, nets, placement). Generators:
-  `gen_lib.py` (project lib), `gen_sch.py` (label-style schematic + .kicad_pro),
+  `gen_lib.py` (project lib), `gen_sch.py` (wired schematic + .kicad_pro; sheet layout and
+  wiring live in `sch_layout.py`, and `Sheet.verify()` fails generation if the drawing's
+  connectivity differs from design.py),
   `gen_pcb.py` (placed PCB; also `--dsn`, `--ses`, `--pours`).
 - `tools/route.sh` = place + GND fan-out + Freerouting (Docker, Java 25) + pours; `REUSE_SES=1`
   re-imports the last session if placement didn't change.
@@ -19,3 +21,5 @@ Hardware repo: a single XIAO ESP32C6-sized comms PCB (KiCad 9) — the mic is ON
 - The user wants **top + bottom 2D images sent after every board change** (flat 2D with
   components, not 3D).
 - Design decisions / pin map / phases: `docs/design.md`.
+- Net names: power nets `GND`/`3V3`/`VBAT` (power symbols); every other net is a local
+  label → KiCad names it `/NAME`. `design.kicad_net()` applies this mapping for the PCB.

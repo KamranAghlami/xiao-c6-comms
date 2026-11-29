@@ -1,12 +1,15 @@
-"""Generate a label-style schematic + project files for each board.
+"""Generate the wired schematic + project files from design.py.
 
-Every symbol pin gets a net label at its connection point, so connectivity is
-exactly what design.py says.  Run inside the KiCad container.
+Parts come from design.py; *where* they sit on the sheet and how they are wired is
+described in sch_layout.py.  Before writing, the drawing's connectivity is derived
+from the wires/labels/power symbols and checked against design.py's nets, so the
+picture can never disagree with the board.  Run inside the KiCad container.
 
-usage: gen_sch.py [carrier|mic ...]
+usage: gen_sch.py [carrier]
 """
 
 import json
+import math
 import os
 import sys
 import uuid
@@ -14,6 +17,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(__file__))
 from design import BOARDS  # noqa: E402
+import sch_layout  # noqa: E402
 from sexp import S, Sym, dumps, find, find_all, loads  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,66 +94,198 @@ def snap(v):
     return round(v / 1.27) * 1.27
 
 
+
+# --------------------------------------------------------------------------- drawing
+DIRS = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+POWER = {  # net -> (lib_id, natural direction)
+    "GND": ("power:GND", "down"),
+    "3V3": ("power:+3V3", "up"),
+    "VBAT": ("power:+BATT", "up"),
+}
+ROT_FOR = {  # natural dir -> {wanted dir: rotation}
+    "up": {"up": 0, "left": 90, "down": 180, "right": 270},
+    "down": {"down": 0, "right": 90, "up": 180, "left": 270},
+}
+
+
+def _rot(x, y, r):
+    """Rotate a screen-space vector CCW by r degrees (KiCad schematic convention)."""
+    r %= 360
+    return {0: (x, y), 90: (y, -x), 180: (-x, -y), 270: (-y, x)}[r]
+
+
+def _r(v):
+    return round(v, 3)
+
+
+def _vec_dir(v):
+    for k, d in DIRS.items():
+        if d == v:
+            return k
+    raise ValueError(v)
+
+
 class Sheet:
     def __init__(self, board):
         self.b = board
         self.name = board["name"]
         self.root = uid(self.name, "root")
+        self.parts = {p.ref: p for p in board["parts"]}
         self.lib_symbols = {}
         self.items = []
+        self.pins = {}  # (ref, num) -> (x, y, outward_dir)
+        self.wires = []  # ((x1,y1),(x2,y2))
+        self.names = []  # (net, (x, y))
+        self.placed = set()
+        self.npwr = 0
 
-    def place(self, ref, lib_id, value, x, y, fields, footprint="", in_bom=True, dnp=False,
-              datasheet="~", desc=""):
+    # ---- symbols
+    def _emit_symbol(self, ref, lib_id, value, x, y, rot, fields, footprint="", in_bom=True, dnp=False,
+                     desc="", hide_ref=False, ref_at=None, val_at=None, hide_val=False):
         sym = get_symbol(lib_id)
         self.lib_symbols[lib_id] = sym
-        su = uid(self.name, "sym", ref)
         pins = sym_pins(sym)
-        ys = [p[2] for p in pins] or [0]
-        xs = [p[1] for p in pins] or [0]
-        vertical = all(abs(px) < 0.01 for px in xs) and len(pins) > 1
-        hide_ref = ref.startswith("#")
-        if vertical:  # 2-pin parts: text beside the body
-            rp = S("at", x + 2.54, y - 1.27, 0)
-            vp = S("at", x + 2.54, y + 1.27, 0)
-            j = ["left"]
-        else:
-            top_lbl = 6 if any(a == 270 for *_, a, _t in pins) else 0
-            bot_lbl = 6 if any(a == 90 for *_, a, _t in pins) else 0
-            rp = S("at", x, snap(y - max(ys) - 2.54 - top_lbl), 0)
-            vp = S("at", x, snap(y - min(ys) + 2.54 + bot_lbl), 0)
-            j = None
         props = [
-            S("property", "Reference", ref, rp, font(hide=hide_ref, justify=j)),
-            S("property", "Value", value, vp, font(hide=hide_ref, justify=j)),
+            S("property", "Reference", ref, S("at", *ref_at, 0), font(hide=hide_ref, justify=["left"] if ref_at[2] else None)),
+            S("property", "Value", value, S("at", *val_at, 0), font(hide=hide_val, justify=["left"] if val_at[2] else None)),
             S("property", "Footprint", footprint, S("at", x, y, 0), font(hide=True)),
-            S("property", "Datasheet", datasheet, S("at", x, y, 0), font(hide=True)),
+            S("property", "Datasheet", "~", S("at", x, y, 0), font(hide=True)),
             S("property", "Description", desc, S("at", x, y, 0), font(hide=True)),
         ]
         for k, v in fields.items():
             props.append(S("property", k, v, S("at", x, y, 0), font(hide=True)))
-        node = S("symbol", S("lib_id", lib_id), S("at", x, y, 0), S("unit", 1),
+        for p in props[:2]:
+            at = p[3]
+            del at[3:]  # drop the justify flag smuggled in ref_at/val_at
+            at.append(90 if rot in (90, 270) else 0)  # keep text horizontal on rotated parts
+        node = S("symbol", S("lib_id", lib_id), S("at", x, y, rot), S("unit", 1),
                  S("exclude_from_sim", Sym("no")), S("in_bom", Sym("yes" if in_bom else "no")),
                  S("on_board", Sym("yes")), S("dnp", Sym("yes" if dnp else "no")),
-                 S("uuid", su), *props)
+                 S("uuid", uid(self.name, "sym", ref)), *props)
         for num, *_ in pins:
             node.append(S("pin", num, S("uuid", uid(self.name, ref, "pin", num))))
         node.append(S("instances", S("project", self.name,
                                      S("path", "/" + self.root, S("reference", ref), S("unit", 1)))))
         self.items.append(node)
-        return su, [(n, x + px, y - py, a, t) for n, px, py, a, t in pins]
+        out = {}
+        for num, px, py, a, _t in pins:
+            dx, dy = _rot(px, -py, rot)
+            body = (round(math.cos(math.radians(a))), -round(math.sin(math.radians(a))))
+            bx, by = _rot(body[0], body[1], rot)
+            out[num] = (_r(x + dx), _r(y + dy), _vec_dir((-bx, -by)))
+        return out
 
-    def label(self, net, x, y, pin_angle):
-        # pin angle: direction from the connection point towards the body
-        ang = {0: 180, 180: 0, 90: 270, 270: 90}[pin_angle]
-        just = ["left", "bottom"] if ang in (0, 90) else ["right", "bottom"]
-        self.items.append(S("global_label", net, S("shape", Sym("passive")), S("at", x, y, ang),
-                            S("fields_autoplaced", Sym("yes")), font(justify=[just[0]]),
-                            S("uuid", uid(self.name, "lbl", net, x, y)),
-                            S("property", "Intersheetrefs", "${INTERSHEET_REFS}", S("at", x, y, 0),
-                              font(hide=True))))
+    def sym(self, ref, x, y, rot=0, label_side="right"):
+        """Place a design part. Reference/value go beside 2-pin parts, above/below ICs."""
+        p = self.parts[ref]
+        sym = get_symbol(p.lib_id)
+        xs = [q[1] for q in sym_pins(sym)]
+        two_pin = len(sym_pins(sym)) <= 2
+        if two_pin and rot in (0, 180) and all(abs(v) < 0.01 for v in xs):  # vertical R/C
+            ref_at, val_at = (x + 2.54, y - 1.27, 1), (x + 2.54, y + 1.27, 1)
+            if label_side == "left":
+                ref_at, val_at = (x - 7.0, y - 1.27, 1), (x - 7.0, y + 1.27, 1)
+        elif two_pin and p.lib_id.startswith("Connector_Generic"):
+            ref_at, val_at = (x + 3.81, y - 1.27, 1), (x + 3.81, y + 3.81, 1)
+        elif two_pin:
+            ref_at, val_at = (x, y - 3.0, 0), (x, y + 3.2, 0)
+        else:
+            box = self._body(sym)
+            ref_at = (x + box[1] + 1.27, y + box[2] - 1.27, 1)
+            val_at = (x + box[1] + 1.27, y + box[3] + 2.54, 1)
+        fields = dict(p.fields)
+        pins = self._emit_symbol(ref, p.lib_id, p.value, x, y, rot, fields, p.footprint, p.in_bom,
+                                 p.dnp, p.desc, ref_at=ref_at, val_at=val_at)
+        for n, v in pins.items():
+            self.pins[(ref, n)] = v
+        self.placed.add(ref)
+        for n, net in p.nets.items():
+            if net is None:
+                self.nc(ref, n)
 
-    def nc(self, x, y):
-        self.items.append(S("no_connect", S("at", x, y), S("uuid", uid(self.name, "nc", x, y))))
+    @staticmethod
+    def _body(sym):
+        for u in find_all(sym, "symbol"):
+            r = find(u, "rectangle")
+            if r:
+                (x1, y1), (x2, y2) = find(r, "start")[1:3], find(r, "end")[1:3]
+                xs, ys = sorted([float(x1), float(x2)]), sorted([-float(y1), -float(y2)])
+                return xs[0], xs[1], ys[0], ys[1]
+        return (-2.54, 2.54, -2.54, 2.54)
+
+    def P(self, ref, num):
+        x, y, _ = self.pins[(ref, str(num))]
+        return (x, y)
+
+    # ---- connections
+    def wire(self, *pts):
+        pts = [(_r(a), _r(b)) for a, b in pts]
+        for a, b in zip(pts, pts[1:]):
+            assert a[0] == b[0] or a[1] == b[1], f"non-orthogonal wire {a}->{b}"
+            if a == b:
+                continue
+            self.wires.append((a, b))
+            self.items.append(S("wire", S("pts", S("xy", *a), S("xy", *b)),
+                                S("stroke", S("width", 0), S("type", Sym("default"))),
+                                S("uuid", uid(self.name, "w", a, b))))
+
+    def route(self, a, b, mode="hv"):
+        """L-shaped wire a->b: 'hv' = horizontal first, 'vh' = vertical first."""
+        corner = (b[0], a[1]) if mode == "hv" else (a[0], b[1])
+        self.wire(a, corner, b)
+
+    def stub(self, ref, num, length=2.54):
+        x, y, d = self.pins[(ref, str(num))]
+        dx, dy = DIRS[d]
+        end = (_r(x + dx * length), _r(y + dy * length))
+        self.wire((x, y), end)
+        return end, d
+
+    def label(self, net, pt, d):
+        ang = {"right": 0, "up": 90, "left": 180, "down": 270}[d]
+        just = "left" if d in ("right", "up") else "right"
+        x, y = pt
+        self.names.append((net, (_r(x), _r(y))))
+        self.items.append(S("label", net, S("at", x, y, ang), S("fields_autoplaced", Sym("yes")),
+                            font(justify=[just, "bottom"]), S("uuid", uid(self.name, "lbl", net, x, y))))
+
+    def wire_label(self, net, pt):
+        """Local label sitting on an existing wire (text above it)."""
+        self.label(net, pt, "right")
+
+    def power(self, net, pt, d=None):
+        lib_id, natural = POWER[net]
+        d = d or natural
+        rot = ROT_FOR[natural][d]
+        self.npwr += 1
+        ref = f"#PWR{self.npwr:02d}"
+        dx, dy = DIRS[d]
+        vx, vy = pt[0] + dx * 5.0, pt[1] + dy * 5.0
+        self._emit_symbol(ref, lib_id, net, pt[0], pt[1], rot, {}, hide_ref=True,
+                          ref_at=(pt[0], pt[1], 0), val_at=(_r(vx), _r(vy), 0), hide_val=(net == "GND"))
+        self.names.append((net, (_r(pt[0]), _r(pt[1]))))
+
+    def flag(self, pt, i, rot=0):
+        vy = pt[1] - 3.8 if rot == 0 else pt[1] + 4.5
+        self._emit_symbol(f"#FLG0{i}", "power:PWR_FLAG", "PWR_FLAG", pt[0], pt[1], rot, {}, hide_ref=True,
+                          ref_at=(pt[0], pt[1], 0), val_at=(pt[0], vy, 0))
+
+    # ---- helpers that combine the above
+    def pin_label(self, ref, num, net=None, length=2.54):
+        end, d = self.stub(ref, num, length)
+        self.label(net or self.parts[ref].nets[str(num)], end, d)
+
+    def pin_power(self, ref, num, net=None, length=0.0):
+        x, y, d = self.pins[(ref, str(num))]
+        net = net or self.parts[ref].nets[str(num)]
+        if length:
+            (x, y), d = self.stub(ref, num, length)
+        nat = POWER[net][1]
+        self.power(net, (x, y), d if d in ROT_FOR[nat] else nat)
+
+    def nc(self, ref, num):
+        x, y, _ = self.pins[(ref, str(num))]
+        self.items.append(S("no_connect", S("at", x, y), S("uuid", uid(self.name, "nc", ref, num))))
 
     def text(self, s, x, y, size=2.0):
         self.items.append(S("text", s, S("exclude_from_sim", Sym("no")), S("at", x, y, 0),
@@ -157,12 +293,88 @@ class Sheet:
                               S("justify", Sym("left"), Sym("bottom"))),
                             S("uuid", uid(self.name, "txt", s))))
 
+    def note(self, s, x, y):
+        self.items.append(S("text", s, S("exclude_from_sim", Sym("no")), S("at", x, y, 0),
+                            S("effects", S("font", S("size", 1.27, 1.27)), S("justify", Sym("left"), Sym("top"))),
+                            S("uuid", uid(self.name, "note", s[:40], x, y))))
+
+    def box(self, x1, y1, x2, y2, title):
+        self.items.append(S("rectangle", S("start", x1, y1), S("end", x2, y2),
+                            S("stroke", S("width", 0), S("type", Sym("dash"))), S("fill", S("type", Sym("none"))),
+                            S("uuid", uid(self.name, "box", title))))
+        self.text(title, x1 + 1.27, y1 + 3.81, 1.8)
+
+    # ---- verification
+    def verify(self):
+        """Derive nets from the drawing and compare with design.py."""
+        missing = set(self.parts) - self.placed
+        assert not missing, f"parts not placed on the sheet: {sorted(missing)}"
+        parent = {}
+
+        def f(a):
+            parent.setdefault(a, a)
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+
+        def u(a, b):
+            parent[f(a)] = f(b)
+
+        pin_at = {}
+        for key, (x, y, _) in self.pins.items():
+            pin_at.setdefault((x, y), []).append(key)
+        name_pts = {p for _, p in self.names}
+        points = set(pin_at) | name_pts
+        for a, b in self.wires:
+            u(("pt", a), ("pt", b))
+            for q in points | {e for w in self.wires for e in w}:
+                if q in (a, b):
+                    continue
+                on = (a[0] == b[0] == q[0] and min(a[1], b[1]) < q[1] < max(a[1], b[1])) or \
+                     (a[1] == b[1] == q[1] and min(a[0], b[0]) < q[0] < max(a[0], b[0]))
+                if on and q in name_pts and q not in pin_at:
+                    u(("pt", q), ("pt", a))  # a label dropped on a wire names that wire
+                    continue
+                assert not on, f"point {q} {pin_at.get(q, '')} lies inside wire {a}->{b} (ambiguous T)"
+        for pt, keys in pin_at.items():
+            for k in keys:
+                u(("pin", k), ("pt", pt))
+        for net, pt in self.names:
+            u(("net", net), ("pt", pt))
+        groups = {}
+        for key in self.pins:
+            groups.setdefault(f(("pin", key)), set()).add(key)
+        names = {}
+        for net, _ in self.names:
+            names.setdefault(f(("net", net)), set()).add(net)
+        drawn = {}
+        for root, keys in groups.items():
+            nn = names.get(root, set())
+            assert len(nn) <= 1, f"shorted nets {nn}: {sorted(keys)}"
+            drawn[next(iter(nn)) if nn else "?" + str(sorted(keys))] = drawn.get(
+                next(iter(nn)) if nn else "?" + str(sorted(keys)), set()) | keys
+        want = {}
+        for p in self.parts.values():
+            for n, net in p.nets.items():
+                if net:
+                    want.setdefault(net, set()).add((p.ref, n))
+        errors = []
+        for net, keys in want.items():
+            if drawn.get(net, set()) != keys:
+                got = drawn.get(net, set())
+                errors.append(f"{net}: missing {sorted(keys - got)} extra {sorted(got - keys)}")
+        for net, keys in drawn.items():
+            if net not in want and any(k[0] in self.parts and self.parts[k[0]].nets.get(k[1]) for k in keys):
+                errors.append(f"unexpected net {net}: {sorted(keys)}")
+        assert not errors, "schematic drawing != design:\n  " + "\n  ".join(errors)
+
     def dump(self, path):
         b = self.b
         root = S("kicad_sch", S("version", 20250114), S("generator", "eeschema"),
-                 S("generator_version", "9.0"), S("uuid", self.root), S("paper", "A4"),
+                 S("generator_version", "9.0"), S("uuid", self.root), S("paper", "A3"),
                  S("title_block", S("title", b["title"]), S("date", str(date.today())),
-                   S("rev", b["rev"]), S("comment", 1, "Generated by hw/scripts/gen_sch.py from design.py")),
+                   S("rev", b["rev"]), S("comment", 1, "Generated by hw/scripts/gen_sch.py (layout: sch_layout.py)")),
                  S("lib_symbols", *self.lib_symbols.values()),
                  *self.items,
                  S("sheet_instances", S("path", "/", S("page", "1"))),
@@ -171,85 +383,15 @@ class Sheet:
             f.write(dumps(root) + "\n")
 
 
-BLOCK_TITLES = {
-    "mcu": "XIAO ESP32C6 (socketed)", "power": "Battery + VBAT monitor",
-    "amp": "Speaker amplifier (MAX98357A)", "accel": "Accelerometer (wake / sleep / tap)",
-    "input": "Button", "mic": "Microphone", "test": "Test pads", "flags": "Power flags",
-}
-
-
-def label_len(net):
-    return 1.0 * len(net) + 5
-
-
 def build(board):
     sh = Sheet(board)
-    parts = board["parts"]
-    blocks = []
-    for p in parts:
-        if p.sch[0] not in blocks:
-            blocks.append(p.sch[0])
-    blocks.append("flags")
-    # shelf-pack blocks on A3 (420 x 297), margins 20
-    x0, y0, shelf_h = 15.24, 25.4, 0
-    for blk in blocks:
-        members = [p for p in parts if p.sch[0] == blk]
-        if blk == "flags":
-            members = [None] * len(board["power_flags"])
-        # measure
-        sizes = []
-        for p in members:
-            lib_id = "power:PWR_FLAG" if p is None else p.lib_id
-            pins = sym_pins(get_symbol(lib_id))
-            nets = {} if p is None else p.nets
-            lw = max([label_len(nets.get(n) or "") for n, px, *_ in pins if px < 0] + [0])
-            rw = max([label_len(nets.get(n) or "") for n, px, *_ in pins if px > 0] + [0])
-            xs = [q[1] for q in pins] + [0]
-            ys = [q[2] for q in pins] + [0]
-            tb = max([label_len(nets.get(n) or "") for n, px, py, a, _ in pins if a in (90, 270)] + [0])
-            w = (max(xs) - min(xs)) + lw + rw + (12 if all(abs(v) < 0.01 for v in xs) else 6)
-            h = (max(ys) - min(ys)) + 2 * tb + 8
-            sizes.append((w, h, lw - min(xs), max(ys) + tb + 4))
-        bw = sum(s[0] for s in sizes)
-        bh = max(s[1] for s in sizes) + 6
-        if x0 + bw > 280:
-            x0, y0, shelf_h = 15.24, y0 + shelf_h, 0
-        sh.text(BLOCK_TITLES.get(blk, blk), x0, y0)
-        cx = x0
-        for p, (w, h, ox, oy) in zip(members, sizes):
-            px, py = snap(cx + ox), snap(y0 + 3 + oy)
-            cx += w
-            if p is None:
-                continue
-            fields = dict(p.fields)
-            if p.desc:
-                fields.setdefault("Notes", p.desc)
-            _, pins = sh.place(p.ref, p.lib_id, p.value, px, py, fields, footprint=p.footprint,
-                               in_bom=p.in_bom, dnp=p.dnp, desc=p.desc)
-            for n, x, y, a, _t in pins:
-                net = p.nets.get(n, "__missing__")
-                assert net != "__missing__", f"{p.ref} pin {n} not in design"
-                if net is None:
-                    sh.nc(x, y)
-                else:
-                    sh.label(net, x, y, a)
-        if blk == "flags":
-            cx = x0
-            for i, net in enumerate(board["power_flags"]):
-                w, h, ox, oy = sizes[i]
-                px, py = snap(cx + ox + 5), snap(y0 + 3 + oy)
-                _, pins = sh.place(f"#FLG0{i+1}", "power:PWR_FLAG", "PWR_FLAG", px, py, {})
-                for n, x, y, a, _t in pins:
-                    sh.label(net, x, y, 270)  # PWR_FLAG pin points down; label below
-                cx += w + 10
-            bw = cx - x0
-        x0 += bw + 10
-        shelf_h = max(shelf_h, bh + 8)
+    getattr(sch_layout, board["name"])(sh)
+    sh.verify()
     return sh
 
 
 NETCLASSES = {
-    "carrier": [("Power", 0.4, ["GND", "VBAT", "3V3"]), ("Speaker", 0.4, ["SPK_*"])],
+    "carrier": [("Power", 0.4, ["GND", "VBAT", "3V3"]), ("Speaker", 0.4, ["/SPK_*"])],
 }
 
 

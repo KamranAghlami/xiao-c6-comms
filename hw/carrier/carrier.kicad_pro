@@ -332,7 +332,7 @@
       },
       {
         "netclass": "Speaker",
-        "pattern": "SPK_*"
+        "pattern": "/SPK_*"
       }
     ]
   },

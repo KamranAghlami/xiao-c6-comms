@@ -11,7 +11,9 @@ PCB), latching JST-GH LiPo connector, battery divider, wake button, test pads.
 |---|---|
 | ![](docs/images/carrier_top.png) | ![](docs/images/carrier_bottom.png) |
 
-Schematic: [docs/carrier_schematic.pdf](docs/carrier_schematic.pdf).
+Schematic: [docs/carrier_schematic.pdf](docs/carrier_schematic.pdf)
+
+![schematic](docs/images/carrier_schematic.png)
 Design notes, pin map, phases: [docs/design.md](docs/design.md). Ordering/assembly: [docs/fab.md](docs/fab.md).
 
 ## Layout of the repo
@@ -19,6 +21,7 @@ Design notes, pin map, phases: [docs/design.md](docs/design.md). Ordering/assemb
 ```
 hw/scripts/design.py   parts, nets, placement (source of truth)
 hw/scripts/gen_*.py    generate lib / schematic / placed PCB (KiCad 9 pcbnew API)
+hw/scripts/sch_layout.py  schematic sheet layout + wiring (checked against design.py)
 hw/scripts/ci.sh       ERC, DRC + schematic parity, PDFs, 2D renders, fab outputs
 hw/lib/                project symbols + XIAO socket footprint
 hw/carrier             KiCad project

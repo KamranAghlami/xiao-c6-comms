@@ -13,7 +13,7 @@ import sys
 import pcbnew
 
 sys.path.insert(0, os.path.dirname(__file__))
-from design import BOARDS  # noqa: E402
+from design import BOARDS, kicad_net  # noqa: E402
 from gen_sch import nc_net, uid as sch_uid  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -228,7 +228,7 @@ def build(name):
 
     def net(n):
         if n not in nets:
-            ni = pcbnew.NETINFO_ITEM(board, n)
+            ni = pcbnew.NETINFO_ITEM(board, kicad_net(n))
             board.Add(ni)
             nets[n] = ni
         return nets[n]

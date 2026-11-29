@@ -104,7 +104,7 @@ CARRIER = [
     # --- amplifier
     Part("U2", "Audio:MAX98357A", "MAX98357AETE+T",
          "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm_ThermalVias",
-         {"1": "I2S_DOUT", "2": "AMP_GAIN", "3": "GND", "4": "AMP_SD",
+         {"1": "I2S_DOUT", "2": "GAIN", "3": "GND", "4": "AMP_SD",
           "5": None, "6": None, "7": "VBAT", "8": "VBAT", "9": "SPK_P",
           "10": "SPK_N", "11": "GND", "12": None, "13": None,
           "14": "I2S_WS", "15": "GND", "16": "I2S_BCLK", "17": "GND"},
@@ -117,7 +117,7 @@ CARRIER = [
       desc="Amp HF decoupling"),
     R("R6", "100k", "AMP_SD", "GND", (3.8, -1.4, 0, "F"), ("amp", 3, 0),
       desc="Keeps amp in shutdown until FW drives AMP_SD high"),
-    R("R7", "100k", "GAIN_CTL", "AMP_GAIN", (1.6, -1.4, 0, "F"), ("amp", 4, 0),
+    R("R7", "100k", "GAIN_CTL", "GAIN", (1.6, -1.4, 0, "F"), ("amp", 4, 0),
       desc="Gain strap: D10 low=15 dB, hi-Z=9 dB (latched on SD rising edge)"),
     Part("J2", "Connector_Generic:Conn_01x02", "SPK",
          "Connector_PinHeader_2.00mm:PinHeader_1x02_P2.00mm_Vertical",
@@ -192,3 +192,11 @@ CARRIER_BOARD = dict(
 )
 
 BOARDS = {"carrier": CARRIER_BOARD}
+
+# Net names as KiCad sees them: power-symbol nets are global ("GND"), nets named by a
+# local label on the root sheet get a "/" prefix ("/SDA").
+POWER_NETS = {"GND", "3V3", "VBAT"}
+
+
+def kicad_net(n):
+    return n if n in POWER_NETS or n.startswith("unconnected-") else "/" + n
