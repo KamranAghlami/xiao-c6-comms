@@ -12,7 +12,7 @@ PCB), latching JST-GH LiPo connector, battery divider, wake button, test pads.
 | ![](docs/images/carrier_top.png) | ![](docs/images/carrier_bottom.png) |
 
 Schematic: [docs/carrier_schematic.pdf](docs/carrier_schematic.pdf).
-Design notes, pin map, phases: [docs/design.md](docs/design.md).
+Design notes, pin map, phases: [docs/design.md](docs/design.md). Ordering/assembly: [docs/fab.md](docs/fab.md).
 
 ## Layout of the repo
 

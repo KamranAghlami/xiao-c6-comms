@@ -32,11 +32,18 @@ C0603 = "Capacitor_SMD:C_0603_1608Metric"
 TP = "TestPoint:TestPoint_Pad_D1.0mm"
 
 
+# JLCPCB basic parts (verified against the JLC catalogue 2026-11-29)
+LCSC_R = {"4.7k": "C25900", "1M": "C26083", "100k": "C25741", "33": "C25105", "0": "C17168"}
+LCSC_C = {"100n": "C1525", "1u": "C52923", "10u": "C19702"}
+
+
 def R(ref, value, a, b, pcb, sch, **kw):
+    kw.setdefault("fields", {})["LCSC"] = LCSC_R[value]
     return Part(ref, "Device:R", value, R0402, {"1": a, "2": b}, pcb, sch, **kw)
 
 
 def C(ref, value, a, b, pcb, sch, fp=C0402, **kw):
+    kw.setdefault("fields", {})["LCSC"] = LCSC_C[value]
     return Part(ref, "Device:C", value, fp, {"1": a, "2": b}, pcb, sch, **kw)
 
 
@@ -82,7 +89,8 @@ CARRIER = [
     Part("J1", "Connector_Generic:Conn_01x02", "BAT (JST-GH 2p)",
          "Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
          {"1": "VBAT", "2": "GND"}, (-3.0, -7.5, 180, "B"), ("power", 0, 0),
-         fields={"MPN": "SM02B-GHS-TB(LF)(SN)"},
+         fields={"MPN": "SM02B-GHS-TB(LF)(SN)", "LCSC": "C54582897",
+                 "Alt": "JST original C189893; LCSC part is the pin-compatible XY-SM02B-GHS-TB"},
          desc="LiPo, latching JST-GH. Pin 1 = +"),
 
     # --- battery monitor (VBAT/2 -> D0)
@@ -101,6 +109,7 @@ CARRIER = [
           "10": "SPK_N", "11": "GND", "12": None, "13": None,
           "14": "I2S_WS", "15": "GND", "16": "I2S_BCLK", "17": "GND"},
          (2.6, -4.2, 90, "F"), ("amp", 0, 0),
+         fields={"MPN": "MAX98357AETE+T", "LCSC": "C910544"},
          desc="I2S class-D mono amp, powered from VBAT"),
     C("C1", "10u", "VBAT", "GND", (5.7, -6.4, 90, "F"), ("amp", 1, 0), fp=C0603,
       desc="Amp bulk, X5R 10 V"),
@@ -122,6 +131,7 @@ CARRIER = [
           "6": "GND", "7": "GND", "8": "GND", "9": "3V3", "10": "3V3",
           "11": None, "12": "ACC_INT"},
          (-3.0, 1.6, 0, "F"), ("accel", 0, 0),
+         fields={"MPN": "LIS2DH12TR", "LCSC": "C110926"},
          desc="3-axis accel: wake-on-motion, sleep-on-still, tap. I2C addr 0x19"),
     C("C3", "100n", "3V3", "GND", (-1.0, 1.6, 90, "F"), ("accel", 1, 0)),
     C("C4", "1u", "3V3", "GND", (-1.0, 3.55, 90, "F"), ("accel", 2, 0)),
@@ -133,7 +143,7 @@ CARRIER = [
     # --- user input
     Part("SW1", "Switch:SW_Push", "PTS810", "Button_Switch_SMD:SW_SPST_PTS810",
          {"1": "3V3", "2": "BTN"}, (3.3, 0.4, 0, "B"), ("input", 0, 0),
-         fields={"MPN": "PTS810 SJM 250 SMTR LFS"},
+         fields={"MPN": "PTS810SJM250SMTRLFS", "LCSC": "C116501"},
          desc="Wake / talk / force-sleep"),
     R("R5", "100k", "BTN", "GND", (2.3, -2.4, 0, "B"), ("input", 1, 0),
       desc="Button pull-down"),
@@ -151,6 +161,8 @@ CARRIER = [
          {"1": "I2S_WS", "2": "MIC_LR", "3": "GND", "4": "I2S_BCLK", "5": "3V3",
           "6": "I2S_DIN"},
          (3.5, 8.0, 0, "F"), ("mic", 2, 0),
+         fields={"MPN": "ICS-43434", "LCSC": "",
+                 "Alt": "Not in the JLC catalogue: consign or hand-place (TDK/InvenSense via Digi-Key/Mouser)"},
          desc="I2S MEMS mic, bottom port: 0.5 mm acoustic hole through the PCB, keep the "
               "bottom side around it clear"),
     C("C7", "100n", "3V3", "GND", (5.6, 7.6, 90, "F"), ("mic", 3, 0),

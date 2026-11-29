@@ -73,7 +73,7 @@ VBAT_SENSE / ACC_INT / BTN on D0–D2. Both wake sources are active-high (ext1 "
 | 1 | Schematic from `design.py`, ERC clean | done |
 | 2 | Placement on the 4-layer XIAO-sized board, placement DRC + parity clean, 2D views | done |
 | 3 | Routing (GND fan-out script + Freerouting), GND pours, DRC clean with 0 unrouted | done |
-| 4 | Fab outputs (JLCPCB gerbers/drill/BOM/CPL), LCSC part numbers verified, tagged release | next |
+| 4 | Fab outputs (JLCPCB gerbers/drill/BOM/CPL), LCSC part numbers verified, tagged release — see `docs/fab.md` | done (rev A) |
 | 5 | (optional) bring-up firmware built in CI: tone out, mic loopback, accel wake, VBAT read | |
 
 ## Routing flow

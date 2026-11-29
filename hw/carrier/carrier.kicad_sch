@@ -2579,6 +2579,24 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C54582897"
+			(at 99.06 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt" "JST original C189893; LCSC part is the pin-compatible XY-SM02B-GHS-TB"
+			(at 99.06 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Notes" "LiPo, latching JST-GH. Pin 1 = +"
 			(at 99.06 33.02 0)
 			(effects
@@ -2691,6 +2709,15 @@
 			)
 		)
 		(property "Description" "Divider top, 1%"
+			(at 104.14 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C26083"
 			(at 104.14 50.8 0)
 			(effects
 				(font
@@ -2819,6 +2846,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C26083"
+			(at 116.84 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Notes" "Divider bottom, 1%"
 			(at 116.84 50.8 0)
 			(effects
@@ -2931,6 +2967,15 @@
 			)
 		)
 		(property "Description" "ADC reservoir"
+			(at 128.27 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 128.27 50.8 0)
 			(effects
 				(font
@@ -3061,6 +3106,24 @@
 			)
 		)
 		(property "Description" "I2S class-D mono amp, powered from VBAT"
+			(at 176.53 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MAX98357AETE+T"
+			(at 176.53 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C910544"
 			(at 176.53 54.61 0)
 			(effects
 				(font
@@ -3481,6 +3544,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C19702"
+			(at 205.74 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Notes" "Amp bulk, X5R 10 V"
 			(at 205.74 45.72 0)
 			(effects
@@ -3593,6 +3665,15 @@
 			)
 		)
 		(property "Description" "Amp HF decoupling"
+			(at 217.17 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 217.17 45.72 0)
 			(effects
 				(font
@@ -3721,6 +3802,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C25741"
+			(at 228.6 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Notes" "Keeps amp in shutdown until FW drives AMP_SD high"
 			(at 228.6 46.99 0)
 			(effects
@@ -3833,6 +3923,15 @@
 			)
 		)
 		(property "Description" "Gain strap: D10 low=15 dB, hi-Z=9 dB (latched on SD rising edge)"
+			(at 241.3 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25741"
 			(at 241.3 49.53 0)
 			(effects
 				(font
@@ -4081,6 +4180,24 @@
 			)
 		)
 		(property "Description" "3-axis accel: wake-on-motion, sleep-on-still, tap. I2C addr 0x19"
+			(at 33.02 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "LIS2DH12TR"
+			(at 33.02 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C110926"
 			(at 33.02 118.11 0)
 			(effects
 				(font
@@ -4432,6 +4549,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 63.5 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "075f329d-9294-5dee-a8bd-d18ff67802f9")
 		)
@@ -4543,6 +4669,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C52923"
+			(at 76.2 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "53eaf873-41c5-570f-baaa-f6f3d432ac16")
 		)
@@ -4646,6 +4781,15 @@
 			)
 		)
 		(property "Description" "I2C pull-up"
+			(at 87.63 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25900"
 			(at 87.63 109.22 0)
 			(effects
 				(font
@@ -4766,6 +4910,15 @@
 			)
 		)
 		(property "Description" "I2C pull-up"
+			(at 100.33 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25900"
 			(at 100.33 109.22 0)
 			(effects
 				(font
@@ -4904,7 +5057,16 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "PTS810 SJM 250 SMTR LFS"
+		(property "MPN" "PTS810SJM250SMTRLFS"
+			(at 134.62 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C116501"
 			(at 134.62 97.79 0)
 			(effects
 				(font
@@ -5033,6 +5195,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C25741"
+			(at 153.67 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Notes" "Button pull-down"
 			(at 153.67 109.22 0)
 			(effects
@@ -5145,6 +5316,15 @@
 			)
 		)
 		(property "Description" "Optional HW debounce (DNP if not wanted)"
+			(at 166.37 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 166.37 109.22 0)
 			(effects
 				(font
@@ -5285,6 +5465,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C25105"
+			(at 15.24 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Notes" "Series damping at the source (spec)"
 			(at 15.24 177.8 0)
 			(effects
@@ -5405,6 +5594,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C25105"
+			(at 26.67 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Notes" "Series damping at the source (spec)"
 			(at 26.67 176.53 0)
 			(effects
@@ -5515,6 +5713,33 @@
 			)
 		)
 		(property "Description" "I2S MEMS mic, bottom port: 0.5 mm acoustic hole through the PCB, keep the bottom side around it clear"
+			(at 60.96 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "ICS-43434"
+			(at 60.96 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 60.96 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Alt" "Not in the JLC catalogue: consign or hand-place (TDK/InvenSense via Digi-Key/Mouser)"
 			(at 60.96 176.53 0)
 			(effects
 				(font
@@ -5739,6 +5964,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 90.17 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "Notes" "Mic decoupling"
 			(at 90.17 172.72 0)
 			(effects
@@ -5851,6 +6085,15 @@
 			)
 		)
 		(property "Description" "Channel select link: L/R=GND -> left slot"
+			(at 101.6 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
 			(at 101.6 176.53 0)
 			(effects
 				(font

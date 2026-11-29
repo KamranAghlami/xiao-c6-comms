@@ -253,7 +253,7 @@ def build(name):
         fp.SetSheetfile(f"{name}.kicad_sch")
         if not p.in_bom:
             fp.SetExcludedFromBOM(True)
-        if p.ref.startswith(("TP", "J2", "J3")) or (name == "mic" and p.ref == "J1"):
+        if not p.in_bom:  # XIAO socket, wire pads, test pads: no assembly
             fp.SetExcludedFromPosFiles(True)
         for k, v in p.fields.items():
             fp.SetField(k, v)

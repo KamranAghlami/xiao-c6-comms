@@ -30,13 +30,15 @@ for b in $BOARDS; do
   "$HERE/render.sh" "$b" "$OUT/img"
 
   if [ "${FAB:-0}" = "1" ]; then
-    f="$OUT/$b/fab"; mkdir -p "$f/gerbers"
-    kicad-cli pcb export gerbers --no-protel-ext -o "$f/gerbers/" "$d/$b.kicad_pcb" >/dev/null
+    f="$OUT/$b/fab"; rm -rf "$f"; mkdir -p "$f/gerbers"
+    kicad-cli pcb export gerbers --no-protel-ext --subtract-soldermask \
+      -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts \
+      -o "$f/gerbers/" "$d/$b.kicad_pcb" >/dev/null
     kicad-cli pcb export drill --format excellon --excellon-separate-th -o "$f/gerbers/" "$d/$b.kicad_pcb" >/dev/null
     kicad-cli pcb export pos --format csv --units mm --side both --exclude-dnp \
       -o "$f/${b}_cpl_raw.csv" "$d/$b.kicad_pcb" >/dev/null
-    kicad-cli sch export bom --fields 'Reference,Value,Footprint,${QUANTITY},MPN,LCSC' \
-      --labels 'Designator,Value,Footprint,Qty,MPN,LCSC' --group-by Value,Footprint \
+    kicad-cli sch export bom --fields 'Value,Reference,Footprint,LCSC,MPN,${QUANTITY}' \
+      --labels 'Comment,Designator,Footprint,LCSC Part #,MPN,Qty' --group-by Value,Footprint,LCSC \
       --exclude-dnp -o "$f/${b}_bom.csv" "$d/$b.kicad_sch" >/dev/null
     python3 "$HERE/jlc_cpl.py" "$f/${b}_cpl_raw.csv" "$f/${b}_cpl.csv"
     (cd "$f/gerbers" && python3 -c "import shutil;shutil.make_archive('../${b}_gerbers','zip','.')")
