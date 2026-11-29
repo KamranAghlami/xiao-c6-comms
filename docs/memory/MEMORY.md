@@ -1,0 +1,2 @@
+- [User preferences](user-prefs.md) — 2D (not 3D) board images after each change; CI minutes used sparingly
+- [Host constraints](host-constraints.md) — 1 vCPU/2 GB VPS with live services; KiCad only in capped Docker

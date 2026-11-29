@@ -1,0 +1,8 @@
+build/
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.dsn
+*.ses
+*.lck
+__pycache__/

@@ -1,0 +1,53 @@
+name: hardware
+
+# Runs ERC/DRC + schematic parity, renders 2D top/bottom views and (on tags or
+# manual run) fab outputs.  Kept cheap: path filters, one job, cancel superseded runs.
+on:
+  push:
+    branches: [main]
+    paths: ["hw/**", "tools/**", ".github/workflows/hardware.yml"]
+    tags: ["v*"]
+  pull_request:
+    paths: ["hw/**", "tools/**", ".github/workflows/hardware.yml"]
+  workflow_dispatch:
+    inputs:
+      fab:
+        description: "Also export fab outputs (gerbers, drill, BOM, CPL)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: kicad/kicad:9.0.9
+      options: --user root
+    env:
+      HOME: /root
+      # Placement phase: unrouted nets are tolerated. Set to "" once routed.
+      ALLOW_UNROUTED: "1"
+      FAB: ${{ (startsWith(github.ref, 'refs/tags/v') || inputs.fab) && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SVG rasteriser
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends librsvg2-bin >/dev/null
+      - name: ERC / DRC / renders
+        run: hw/scripts/ci.sh build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hardware-${{ github.sha }}
+          path: |
+            build/**/*.png
+            build/**/*.pdf
+            build/**/*.json
+            build/**/fab/**
+          retention-days: 14
